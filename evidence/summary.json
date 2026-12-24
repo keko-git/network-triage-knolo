@@ -1,0 +1,140 @@
+{
+  "pin": {
+    "sha256": "38eb80683e9e3ce46d09ae8298c83136e85c689808de3bb07070f815fcc54d78",
+    "stateRoot": "sha256-9365f920126e9bd716ea1dfb750b2464e364b55f40ea1077dfe7ac58e702af14"
+  },
+  "report": [
+    {
+      "name": "route",
+      "sample": {
+        "family": "ipv4",
+        "windowSeconds": 30,
+        "offLinkControls": true,
+        "independentControls": true,
+        "knownExistingName": true,
+        "link": "up",
+        "route": "absent",
+        "neighbor": "reachable",
+        "ping": "unknown",
+        "knownLookup": "unknown",
+        "tcpA": "unknown",
+        "tcpB": "unknown",
+        "https": "unknown"
+      },
+      "outcome": {
+        "code": "LOCAL_ROUTE",
+        "rule": "TRIAGE_ROUTE",
+        "evidence": "off_link_default_route_absent",
+        "next": "Verify the configured off-link route in the same address family."
+      },
+      "receipt": "qr_b16eb01349e8474f83b12a7c",
+      "verified": true
+    },
+    {
+      "name": "dns",
+      "sample": {
+        "family": "ipv4",
+        "windowSeconds": 30,
+        "offLinkControls": true,
+        "independentControls": true,
+        "knownExistingName": true,
+        "link": "up",
+        "route": "present",
+        "neighbor": "reachable",
+        "ping": "unknown",
+        "knownLookup": "timeout",
+        "tcpA": "ok",
+        "tcpB": "unknown",
+        "https": "unknown"
+      },
+      "outcome": {
+        "code": "DNS_PATH",
+        "rule": "TRIAGE_DNS",
+        "evidence": "tcp_control_ok_lookup_failed",
+        "next": "Repeat the known-existing lookup using an authorized resolver."
+      },
+      "receipt": "qr_e598f5e081c8450dac167659",
+      "verified": true
+    },
+    {
+      "name": "transport",
+      "sample": {
+        "family": "ipv4",
+        "windowSeconds": 30,
+        "offLinkControls": true,
+        "independentControls": true,
+        "knownExistingName": true,
+        "link": "up",
+        "route": "present",
+        "neighbor": "reachable",
+        "ping": "unknown",
+        "knownLookup": "timeout",
+        "tcpA": "failed",
+        "tcpB": "failed",
+        "https": "unknown"
+      },
+      "outcome": {
+        "code": "UPSTREAM_TRANSPORT",
+        "rule": "TRIAGE_TRANSPORT",
+        "evidence": "two_independent_tcp_failures_local_neighbor_ok",
+        "next": "Compare independent controls from another authorized local device."
+      },
+      "receipt": "qr_743518c55f4b4985a18a764e",
+      "verified": true
+    },
+    {
+      "name": "http",
+      "sample": {
+        "family": "ipv4",
+        "windowSeconds": 30,
+        "offLinkControls": true,
+        "independentControls": true,
+        "knownExistingName": true,
+        "link": "up",
+        "route": "present",
+        "neighbor": "reachable",
+        "ping": "unknown",
+        "knownLookup": "resolved",
+        "tcpA": "ok",
+        "tcpB": "unknown",
+        "https": "tls_error"
+      },
+      "outcome": {
+        "code": "SERVICE_TLS",
+        "rule": "TRIAGE_HTTP",
+        "evidence": "resolver_and_control_ok_tls_error",
+        "next": "Inspect expected origin and trusted service status; keep TLS verification enabled."
+      },
+      "receipt": "qr_f47f2018460a4b8d8d7a2ef9",
+      "verified": true
+    },
+    {
+      "name": "uncertain",
+      "sample": {
+        "family": "ipv4",
+        "windowSeconds": 30,
+        "offLinkControls": true,
+        "independentControls": true,
+        "knownExistingName": true,
+        "link": "up",
+        "route": "present",
+        "neighbor": "reachable",
+        "ping": "failed",
+        "knownLookup": "unknown",
+        "tcpA": "unknown",
+        "tcpB": "unknown",
+        "https": "unknown"
+      },
+      "outcome": {
+        "code": "INSUFFICIENT",
+        "rule": "TRIAGE_INSUFFICIENT",
+        "evidence": "no_supported_conclusion",
+        "next": "Collect fresh synchronized observations before assigning a fault."
+      },
+      "receipt": "qr_31e51f56061c4fb3b402b7f0",
+      "verified": true
+    }
+  ],
+  "tamperRejected": true,
+  "synthetic": true
+}
